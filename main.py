@@ -60,8 +60,25 @@ def main():
     if dims is None:
         sys.exit("could not parse JPEG dimensions from sofa.jpg")
     width, height = dims
+    if width <= 0 or height <= 0:
+        sys.exit("sofa.jpg has invalid dimensions %dx%d: width and height "
+                 "must both be positive" % (width, height))
+    if width != height:
+        sys.exit("sofa.jpg is %dx%d, expected a square %dx%d image: "
+                 "width must equal height"
+                 % (width, height, EXPECTED_WIDTH, EXPECTED_HEIGHT))
+    if width != EXPECTED_WIDTH:
+        sys.exit("sofa.jpg width is %d px, expected exactly %d px "
+                 "(full dimensions %dx%d, expected %dx%d)"
+                 % (width, EXPECTED_WIDTH, width, height,
+                    EXPECTED_WIDTH, EXPECTED_HEIGHT))
+    if height != EXPECTED_HEIGHT:
+        sys.exit("sofa.jpg height is %d px, expected exactly %d px "
+                 "(full dimensions %dx%d, expected %dx%d)"
+                 % (height, EXPECTED_HEIGHT, width, height,
+                    EXPECTED_WIDTH, EXPECTED_HEIGHT))
     if (width, height) != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
-        sys.exit("sofa.jpg is %dx%d, expected %dx%d"
+        sys.exit("sofa.jpg is %dx%d, expected exactly %dx%d"
                  % (width, height, EXPECTED_WIDTH, EXPECTED_HEIGHT))
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
